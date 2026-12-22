@@ -1,0 +1,18 @@
+# dependencies and builds
+node_modules/
+dist/
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# customer data and temporary files
+backend/data/local-data.json
+backend/data/*.tmp
+
+# logs and system files
+*.log
+.DS_Store
+Thumbs.db
+*.zip

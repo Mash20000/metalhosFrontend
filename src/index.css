@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-cream-100 font-sans text-ink-700 antialiased; }
+  h1, h2, h3, h4 { @apply font-display text-teal-900; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-teal-500; }
+  ::selection { @apply bg-sage-200 text-teal-900; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .section { @apply py-16 sm:py-20; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-60 active:scale-[.98]; }
+  .btn-primary { @apply btn bg-teal-800 text-white shadow-soft hover:bg-teal-900; }
+  .btn-accent { @apply btn bg-sage-400 text-teal-950 shadow-soft hover:bg-sage-300; }
+  .btn-outline { @apply btn border border-teal-800/30 bg-white/60 text-teal-800 hover:border-teal-800 hover:bg-white; }
+  .btn-ghost { @apply btn text-teal-800 hover:bg-teal-50; }
+  .btn-whatsapp { @apply btn bg-[#1faa59] text-white hover:bg-[#188a49]; }
+  .btn-danger { @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50; }
+  .btn-sm { @apply px-3.5 py-1.5 text-xs; }
+
+  .card { @apply rounded-3xl border border-teal-900/5 bg-white shadow-soft; }
+  .input { @apply w-full rounded-xl border border-teal-900/15 bg-white px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-300 transition focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-200; }
+  .input-error { @apply border-red-400 focus:border-red-500 focus:ring-red-100; }
+  .label { @apply mb-1.5 block text-sm font-semibold text-teal-900; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[.18em] text-sage-600; }
+}
+
+/* page transition */
+.page-enter { animation: fadeUp .45s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .page-enter, .animate-fadeUp, .animate-pop { animation: none !important; }
+}
+
+/* small screens */
+body { overflow-wrap: break-word; }
+@media (max-width: 640px) {
+  .input { font-size: 16px; } /* stops iPhone zooming into form fields */
+  .section { padding-top: 3rem; padding-bottom: 3rem; }
+}
+
+/* ---------- dark theme ---------- */
+html.dark { color-scheme: dark; }
+html.dark body { background: #0b1718; color: #cbd9d9; }
+html.dark :is(h1, h2, h3, h4, .label) { color: #eef7f6; }
+html.dark :is(.bg-cream-50, .bg-cream-100, .bg-sage-50, .bg-gray-100, .bg-cream-100\/80, .bg-cream-200\/50) { background-color: #0f1f20; }
+html.dark .bg-cream-50\/95 { background-color: rgb(15 31 32 / .95); }
+html.dark :is(.bg-white, .bg-white\/60, .card, .input, .btn-outline, .btn-danger) { background-color: #152a2b; }
+html.dark :is(.bg-teal-50, .bg-teal-50\/60, .bg-sage-100, .bg-emerald-50, .bg-red-50, .hover\:bg-teal-50:hover, .hover\:bg-cream-50:hover, .hover\:bg-white:hover, .btn-ghost:hover, .btn-outline:hover, .btn-danger:hover) { background-color: #1e3a3b; }
+html.dark :is(.from-cream-50) { --tw-gradient-from: #0b1718 var(--tw-gradient-from-position); }
+html.dark :is(.via-cream-100) { --tw-gradient-stops: var(--tw-gradient-from), #0f1f20, var(--tw-gradient-to); }
+html.dark :is(.to-sage-50) { --tw-gradient-to: #102426 var(--tw-gradient-to-position); }
+html.dark :is(.text-teal-900, .text-teal-950, .text-ink-900, .hover\:text-teal-900:hover, .input) { color: #eef7f6; }
+html.dark :is(.text-teal-600, .text-teal-700, .text-teal-800, .text-sage-600, .text-sage-700, .eyebrow, .btn-outline, .btn-ghost) { color: #9fd4cb; }
+html.dark :is(.text-ink-500, .text-ink-700, .text-gray-600) { color: #a9bcbc; }
+html.dark :is(.text-emerald-700, .text-emerald-900) { color: #8ee0b8; }
+html.dark :is(.text-red-600, .text-red-700, .text-red-800, .btn-danger) { color: #fca5a5; }
+/* keep dark text on the light green accent buttons */
+html.dark :is(.btn-accent, .bg-sage-300, .bg-sage-400), html.dark :is(.btn-accent, .bg-sage-300, .bg-sage-400) .text-teal-950 { color: #042f2e; }
+html.dark :is(.card, .input, .btn-outline, [class*="border-teal-900"]) { border-color: rgb(255 255 255 / .12); }
+html.dark .divide-teal-900\/5 > * { border-color: rgb(255 255 255 / .1); }
+html.dark header img { background: #fff; border-radius: .5rem; padding: 2px; }
